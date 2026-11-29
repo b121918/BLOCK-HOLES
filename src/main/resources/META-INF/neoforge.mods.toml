@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="visceral_block_holes"
+version="1.0.0"
+displayName="TACZ Block holes"
+description="Persistent voxel damage from TaCZ bullets."
+[[mixins]]
+config="holes.mixins.json"
+[[dependencies.visceral_block_holes]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.visceral_block_holes]]
+modId="tacz"
+type="optional"
+versionRange="[1.2.0,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.visceral_block_holes]]
+modId="tacztweaks"
+type="optional"
+versionRange="[3.0.0-alpha.12,3.1)"
+ordering="AFTER"
+side="BOTH"

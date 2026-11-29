@@ -1,0 +1,19 @@
+allprojects {
+    afterEvaluate { project ->
+        def probe = sourceSets.create("smoke")
+        probe.compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        tasks.register("probeJar", Jar) {
+            dependsOn tasks.named("smokeClasses")
+            archiveFileName="perforation-probe.jar"
+            from probe.output
+        }
+        def optionalSmoke = sourceSets.create("optionalSmoke")
+        optionalSmoke.resources.srcDir("src/smoke/resources")
+        optionalSmoke.compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        tasks.register("optionalProbeJar", Jar) {
+            dependsOn tasks.named("optionalSmokeClasses")
+            archiveFileName = "optional-qa.jar"
+            from optionalSmoke.output
+        }
+    }
+}

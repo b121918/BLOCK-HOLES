@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "plugin": "dev.perforation.HolesMixinPlugin",
+  "minVersion": "0.8",
+  "package": "dev.perforation.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BulletHoleLayerMixin"
+  ],
+  "mixins": [
+    "ImpactMixin",
+    "NativeBulletMixin",
+    "ChunkMixin",
+    "BulletAccess",
+    "ArmyVisibilityMixin",
+    "ArmySuppressionMixin",
+    "ArmyAimMixin",
+    "ArmySoldierSightMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

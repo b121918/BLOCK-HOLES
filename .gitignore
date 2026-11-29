@@ -1,0 +1,48 @@
+# Gradle 与 IDE 本地状态；生成的资源源码目录仍可跟踪
+.gradle/
+**/build/
+/.idea/
+/.vscode/*.local.json
+/.vscode/ipch/
+/out/
+/bin/
+*.iml
+/.settings/
+/.classpath
+/.project
+# 游戏实例与运行配置中的日志
+/run/
+/runs/
+/runClient/
+/runServer/
+/run-data/
+/runData/
+/logs/
+/crash-reports/
+*.log
+# 本地环境与敏感文件
+.env
+.env.*
+!.env.example
+local.properties
+gradle-local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+/secrets/
+/credentials/
+# Wrapper 与规范化构建配置
+!gradlew
+!gradlew.bat
+!gradle/
+!gradle/wrapper/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Python 测试工具与本地发行备份
+__pycache__/
+*.py[cod]
+*.bak
