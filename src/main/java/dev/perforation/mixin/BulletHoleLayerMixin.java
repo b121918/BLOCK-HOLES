@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = BulletHoleParticle.class, remap = false)
 public abstract class BulletHoleLayerMixin {
-    @Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)
-    private void holes$hideDecal(CallbackInfoReturnable<ParticleRenderType> result) {
-        result.setReturnValue(ParticleRenderType.NO_RENDER);
-    }
+   @Inject(method = {"getRenderType", "m_7556_"}, at = @At("HEAD"), cancellable = true)
+   private void holes$hideDecal(CallbackInfoReturnable<ParticleRenderType> result) {
+      result.setReturnValue(ParticleRenderType.NO_RENDER);
+   }
 }

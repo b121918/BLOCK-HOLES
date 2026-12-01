@@ -1,9 +1,25 @@
-plugins { id 'net.neoforged.moddev' version '2.0.107' }
-version = '1.0.0'
-base.archivesName = 'visceral-block-holes-1.21.1'
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-neoForge { version = '21.1.264' }
-dependencies {
-    compileOnly fileTree(dir: '../client/mods', include: ['*tacz-neoforge*.jar', 'tacz-tweaks-*.jar', 'steves-army-neoforge-*.jar'])
+plugins {
+    id 'net.minecraftforge.gradle' version '6.0.23'
 }
+
+group = 'dev.perforation'
+version = '1.1.0-beta.7-forge.2'
+base.archivesName = 'tacz-block-holes-1.20.1'
+java.sourceCompatibility = JavaVersion.VERSION_17
+java.targetCompatibility = JavaVersion.VERSION_17
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.22'
+    compileOnly files(providers.gradleProperty('taczJar').orElse('libs/tacz-1.20.1-1.2.0-hotfix.jar'))
+}
+
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar {
+    manifest.attributes('MixinConfigs': 'holes.mixins.json')
+    finalizedBy 'reobfJar'
+}

@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="visceral_block_holes"
+version="1.1.0-beta.7-forge.2"
+displayName="TaCZ Block Holes"
+displayURL="https://github.com/b121918/BLOCK-HOLES"
+description="Voxel damage, block penetration and debris for TaCZ."
+[[dependencies.visceral_block_holes]]
+modId="forge"
+mandatory=true
+versionRange="[47,48)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.visceral_block_holes]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.visceral_block_holes]]
+modId="tacz"
+mandatory=true
+versionRange="[1.1.7,1.2.1)"
+ordering="AFTER"
+side="BOTH"
